@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pokeshare",
+  "version": "${version}",
+  "name": "Cobblemon: PokeShare",
+  "description": "Share read-only Pokemon snapshots in chat.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.pokeshare.PokeShare"
+    ],
+    "client": [
+      "dev.pokeshare.client.PokeShareClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "fabric-api": ">=0.116.6+1.21.1",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "cobblemon": "1.8.4+1.21.1"
+  }
+}
