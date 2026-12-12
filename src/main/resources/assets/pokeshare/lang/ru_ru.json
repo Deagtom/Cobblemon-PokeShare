@@ -5,8 +5,6 @@
   "pokeshare.tab.info": "Инфо",
   "pokeshare.tab.moves": "Атаки",
   "pokeshare.tab.stats": "Статы",
-  "pokeshare.tab.marks": "Метки",
-  "pokeshare.marks.empty": "Нет меток",
   "pokeshare.hover.click": "Нажми на ссылку для подробностей",
   "pokeshare.hover.small": "Уменьши масштаб интерфейса",
   "pokeshare.hover.missing": "Нажми, чтобы запросить данные",
@@ -22,5 +20,11 @@
   "pokeshare.stat.def": "Защ",
   "pokeshare.stat.spe": "Скор",
   "pokeshare.stat.spd": "СпЗ",
-  "pokeshare.stat.spa": "СпА"
+  "pokeshare.stat.spa": "СпА",
+  "pokeshare.held_item": "Предмет",
+  "pokeshare.move.power": "Сила",
+  "pokeshare.move.accuracy": "Точность",
+  "pokeshare.move.effect": "Эффект",
+  "pokeshare.hover.iv": "IV",
+  "pokeshare.hover.stats": "Показатели"
 }
