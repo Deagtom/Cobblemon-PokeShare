@@ -51,10 +51,11 @@ public final class SharedPokemonScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.back"),b->close()).dimensions(left+180,top+174,68,16).build());
     }
     @Override public boolean shouldPause(){return false;}
-    @Override public void render(DrawContext ctx,int mx,int my,float delta) {
-        renderBackground(ctx,mx,my,delta);
+    @Override public void renderBackground(DrawContext ctx,int mx,int my,float delta) {
+        // Screen.render draws registered widgets after this background pass.
+        super.renderBackground(ctx,mx,my,delta);
         if(width<W+4||height<H+4) {
-            ctx.drawCenteredTextWithShadow(textRenderer,Text.translatable("pokeshare.hover.small"),width/2,height/2-12,WHITE);super.render(ctx,mx,my,delta);return;
+            ctx.drawCenteredTextWithShadow(textRenderer,Text.translatable("pokeshare.hover.small"),width/2,height/2-12,WHITE);return;
         }
         ctx.fill(left,top,left+W,top+H,0xFF34363A);ctx.drawBorder(left,top,W,H,0xFF999B9F);
         ctx.fill(left+4,top+27,left+110,top+171,0xFF48494E);
@@ -68,7 +69,6 @@ public final class SharedPokemonScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer,Text.translatable("pokeshare.screen.readonly"),left+5,top+180,0xFFC1D9CE);
         if(tab==1)renderMoves(ctx,mx,my);
         if(tab==3)renderMarks(ctx);
-        super.render(ctx,mx,my,delta);
     }
     private void renderMoves(DrawContext ctx,int mx,int my) {
         int x=left+114,y=top+27;

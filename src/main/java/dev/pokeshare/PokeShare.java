@@ -40,7 +40,7 @@ public final class PokeShare implements ModInitializer {
                     .executes(ctx -> open(ctx.getSource(), StringArgumentType.getString(ctx,"id")))))
         ));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> { shares.clear(); publishCooldown.clear(); openCooldown.clear(); });
-        LOG.info("PokeShare 0.1.0 initialized");
+        LOG.info("PokeShare initialized");
     }
     private int fail(ServerCommandSource source, String key) {
         source.sendError(Text.translatable(key)); return 0;
@@ -78,7 +78,10 @@ public final class PokeShare implements ModInitializer {
                 if (!capable) linkStyle = linkStyle.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, fallback(copy)));
                 // Use a clean species translation; do not copy arbitrary nickname click/hover styles.
                 MutableText label = Text.literal("[").append(copy.getSpecies().getTranslatedName())
-                        .append(copy.getShiny() ? " ★" : "").append(" Lv. " + copy.getLevel() + "]").setStyle(linkStyle);
+                        .append(copy.getShiny() ? " ★" : "").append(" ")
+                        .append(capable ? Text.translatable("pokeshare.level", copy.getLevel())
+                                : Text.literal("Lv. " + copy.getLevel()))
+                        .append("]").setStyle(linkStyle);
                 recipient.sendMessage(Text.literal(owner + ": ").append(label), false);
             }
             return 1;
