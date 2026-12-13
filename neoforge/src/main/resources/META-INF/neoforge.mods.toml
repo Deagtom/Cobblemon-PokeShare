@@ -1,32 +1,42 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="All Rights Reserved"
+license="${mod_license}"
+issueTrackerURL="${mod_issues}"
 
 [[mods]]
-modId="pokeshare"
+modId="${mod_id}"
 version="${version}"
-displayName="Cobblemon: PokeShare"
-authors="Deagtom"
-description="Share read-only Pokémon snapshots in chat."
+displayName="${mod_name}"
+logoFile="icon.png"
+logoBlur=false
+authors="${mod_author}"
+description="${mod_description}"
+displayURL="${mod_homepage}"
 
 [[mixins]]
 config="pokeshare.mixins.json"
 
-[[dependencies.pokeshare]]
+[[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1]"
+versionRange="[${minecraft_version}]"
 side="BOTH"
 
-[[dependencies.pokeshare]]
+[[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.195,21.2)"
 side="BOTH"
 
-[[dependencies.pokeshare]]
+[[dependencies.${mod_id}]]
+modId="kotlinforforge"
+type="required"
+versionRange="[${kotlin_for_forge_version},)"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
 modId="cobblemon"
 type="required"
-versionRange="[1.8.4+1.21.1]"
+versionRange="[${cobblemon_version}]"
 ordering="AFTER"
 side="BOTH"

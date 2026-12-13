@@ -1,0 +1,36 @@
+${mod_name} ${version}
+Copyright (C) 2026 ${mod_author}
+
+Source code for this version
+${mod_sources}
+Git tag v${version}
+The corresponding source archive is ${mod_id}-${version}-sources.zip.
+
+The original code, translations and configuration files of this add-on
+are distributed under the Mozilla Public License 2.0 (${mod_license}).
+See LICENSE for the full text.
+
+Cobblemon integration
+Copyright (C) 2023 Cobblemon Contributors
+https://gitlab.com/cable-mc/cobblemon/-/tree/1.8.4
+
+ShareButton.kt adapts the Evolve visibility check from Summary.kt.
+NativeUi.kt, SharedPokemonScreen.kt and MovePanel.kt follow the layouts
+of Summary.kt, MovesWidget.kt and MoveSlotWidget.kt. These Cobblemon
+sources are available under the Mozilla Public License 2.0.
+
+Cobblemon supplies its widgets, textures and models at runtime. Third-party
+code, assets and trademarks remain subject to their respective terms.
+
+Project icon
+The PokeShare icon combines a chat illustration with the Cobblemon MOD
+frame from Cobblemon Assets (Cobblemon team, contributors Village and
+Veraxiel). The frame is licensed under Creative Commons Attribution-
+NonCommercial 3.0 Unported (CC BY-NC 3.0). The MPL-2.0 grant for the
+add-on does not cover third-party artwork.
+https://gitlab.com/cable-mc/cobblemon-assets/-/tree/master/graphics/frames
+https://gitlab.com/cable-mc/cobblemon-assets/-/blob/master/graphics/frames/LICENSE
+https://creativecommons.org/licenses/by-nc/3.0/
+
+The source archive includes the Gradle Wrapper scripts and JAR under
+the Apache License 2.0. See gradle/wrapper/LICENSE-2.0.txt in that archive.
