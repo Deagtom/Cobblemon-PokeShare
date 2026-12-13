@@ -11,6 +11,8 @@ package dev.pokeshare
 import com.cobblemon.mod.common.util.DataKeys
 import io.netty.buffer.Unpooled
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.StringTag
 import net.minecraft.network.FriendlyByteBuf
 import java.util.UUID
 import kotlin.test.Test
@@ -56,6 +58,42 @@ class SnapshotTest {
         assertTrue(decoded.getBoolean(DataKeys.POKEMON_SHINY))
         assertEquals("regional", decoded.getString(DataKeys.POKEMON_FORM_ID))
         assertEquals(12, decoded.getInt(DataKeys.POKEMON_LEVEL))
+    }
+
+    @Test
+    fun preservesAlphaSizeAspectsAndMarksThroughTheWire() = buffer { buf ->
+        val tag = CompoundTag().apply {
+            putBoolean(DataKeys.POKEMON_ALPHA, true)
+            putBoolean(DataKeys.POKEMON_SHINY, true)
+            putFloat(DataKeys.POKEMON_SCALE_MODIFIER, 1f)
+            put(DataKeys.POKEMON_FORCED_ASPECTS, ListTag().apply {
+                add(StringTag.valueOf("alpha"))
+                add(StringTag.valueOf("alpha_eyes"))
+            })
+            put(DataKeys.POKEMON_MARKS, ListTag().apply { add(StringTag.valueOf("cobblemon:mark_alpha")) })
+            putString(DataKeys.POKEMON_ACTIVE_MARK, "cobblemon:mark_alpha")
+        }
+        val original = tag.copy()
+        tag.detach()
+        val snapshot = Snapshot("owner", encodeTag(tag))
+        tag.putBoolean(DataKeys.POKEMON_ALPHA, false)
+        tag.remove(DataKeys.POKEMON_MARKS)
+        SnapshotPayload(id, snapshot, false, 42).writeTo(buf)
+        val decoded = SnapshotPayload.readFrom(buf).snapshot.readTag()
+        for (key in original.allKeys) assertEquals(original[key], decoded[key], key)
+    }
+
+    @Test
+    fun largeSizeAndAlphaMarkDoNotAddAlphaStatus() {
+        val tag = CompoundTag().apply {
+            putFloat(DataKeys.POKEMON_SCALE_MODIFIER, 1.5f)
+            putString(DataKeys.POKEMON_ACTIVE_MARK, "cobblemon:mark_alpha")
+        }
+        tag.detach()
+        val decoded = Snapshot("owner", encodeTag(tag)).readTag()
+        assertFalse(decoded.getBoolean(DataKeys.POKEMON_ALPHA))
+        assertEquals(1.5f, decoded.getFloat(DataKeys.POKEMON_SCALE_MODIFIER))
+        assertEquals("cobblemon:mark_alpha", decoded.getString(DataKeys.POKEMON_ACTIVE_MARK))
     }
 
     @Test

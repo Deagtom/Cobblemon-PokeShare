@@ -3,7 +3,7 @@ Copyright (C) 2026 ${mod_author}
 
 Source code for this version
 ${mod_sources}
-Git tag v${version}
+Release tag when published: v${version}
 The corresponding source archive is ${mod_id}-${version}-sources.zip.
 
 The original code, translations and configuration files of this add-on
@@ -16,8 +16,10 @@ https://gitlab.com/cable-mc/cobblemon/-/tree/1.8.4
 
 ShareButton.kt adapts the Evolve visibility check from Summary.kt.
 NativeUi.kt, SharedPokemonScreen.kt and MovePanel.kt follow the layouts
-of Summary.kt, MovesWidget.kt and MoveSlotWidget.kt. These Cobblemon
-sources are available under the Mozilla Public License 2.0.
+of Summary.kt, MovesWidget.kt and MoveSlotWidget.kt. The preview follows
+InfoWidget.kt for the Alpha size icon. The read-only view uses Cobblemon's
+MarkIcon. These Cobblemon sources are available under the Mozilla Public
+License 2.0.
 
 Cobblemon supplies its widgets, textures and models at runtime. Third-party
 code, assets and trademarks remain subject to their respective terms.

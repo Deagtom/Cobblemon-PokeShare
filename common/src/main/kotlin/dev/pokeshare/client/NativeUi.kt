@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 Deagtom
- * Portrait layout follows Summary.kt in Cobblemon 1.8.4.
+ * Portrait and size icon follow Summary.kt and InfoWidget.kt in Cobblemon 1.8.4.
  * Copyright (C) 2023 Cobblemon Contributors
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -60,8 +60,11 @@ internal class Portrait(private val pokemon: Pokemon) {
     private val heldItem = Component.translatable("pokeshare.held_item")
     private val name = pokemon.getDisplayName(false)
 
-    fun model(x: Int, y: Int) =
-        ModelWidget(x, y, 66, 66, pokemon.asRenderablePokemon(), baseScale = 2f, rotationY = 325f, offsetY = -10.0)
+    // Keep the native profile scale. A more front-facing pose leaves room for long tails.
+    fun model(x: Int, y: Int) = ModelWidget(
+        x, y, 66, 66, pokemon.asRenderablePokemon(), baseScale = 2f,
+        rotationY = if (pokemon.isAlpha) 340f else 325f, offsetY = -10.0
+    )
 
     fun draw(gui: GuiGraphics, font: Font, x: Int, y: Int, detailed: Boolean) = with(gui) {
         sprite("summary/portrait_background", x + 6, y + 32, 66, 66)
@@ -75,6 +78,11 @@ internal class Portrait(private val pokemon: Pokemon) {
             Gender.MALE -> text(font, "♂", x + 39, y + 5, 12, 0.8f, 0xFF75B8FF.toInt(), true)
             Gender.FEMALE -> text(font, "♀", x + 39, y + 5, 12, 0.8f, 0xFFFF759C.toInt(), true)
             Gender.GENDERLESS -> Unit
+        }
+        // InfoWidget already draws the size in the detailed view.
+        if (!detailed && pokemon.isAlpha) withPose {
+            pose().scale(0.5f, 0.5f, 1f)
+            sprite("summary/icon_size_alpha", x * 2 + 105, y * 2 + 8, 37, 16)
         }
         if (pokemon.shiny) sprite("summary/icon_shiny", x + 63, y + 34, 8, 8, 0, 0, 16, 16, 16, 16)
         if (!item.isEmpty) renderItem(item, x + 3, y + 104)

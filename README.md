@@ -16,16 +16,27 @@ PokeShare is an independent, unofficial add-on for [Cobblemon](https://cobblemon
 
 The shared view is read-only. It shows a snapshot taken when you clicked **Share**. Later changes to the Pokémon do not update the snapshot. Sharing never transfers the Pokémon or gives anyone access to your storage.
 
+### Reading a shared Pokémon
+
+| Pokémon | Chat link |
+| --- | --- |
+| Regular | Aqua |
+| Shiny | Gold with ★ |
+| Alpha | Red |
+| Alpha + Shiny | Red α followed by a gold link with ★ |
+
+Hover over either the α or the name to see the same preview. The preview and the **Info** tab use Cobblemon’s Alpha size icon. The detailed view also shows the Alpha Mark when the Pokémon has earned it. The server reads Alpha status directly from Cobblemon. Size and marks alone do not make a Pokémon an Alpha.
+
 ## Installation
 
-Version **0.4.1-alpha** targets **Minecraft Java Edition 1.21.1**, **Java 21** and **Cobblemon 1.8.4+1.21.1**. The interface is available in English and Russian.
+Version **0.4.2-alpha** targets **Minecraft Java Edition 1.21.1**, **Java 21** and **Cobblemon 1.8.4+1.21.1**. The interface is available in English and Russian.
 
 | Requirement | Fabric | NeoForge |
 | --- | --- | --- |
 | Loader | Fabric Loader 0.17.2 or newer | NeoForge 21.1.195 or newer in the 21.1 series |
 | Cobblemon | Fabric build for 1.21.1 | NeoForge build for 1.21.1 |
 | Additional requirements | Fabric API 0.116.6+1.21.1 or newer and Fabric Language Kotlin 1.13.6+kotlin.2.2.20 or newer | Kotlin for Forge 5.10.0 or newer |
-| PokeShare file | `pokeshare-fabric-0.4.1-alpha.jar` | `pokeshare-neoforge-0.4.1-alpha.jar` |
+| PokeShare file | `pokeshare-fabric-0.4.2-alpha.jar` | `pokeshare-neoforge-0.4.2-alpha.jar` |
 
 1. Install one loader and the matching build of [Cobblemon](https://modrinth.com/mod/cobblemon).
 2. Check that the requirements in that loader’s column are present. Use builds for Minecraft 1.21.1. On Fabric, check [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin). On NeoForge, install [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).

@@ -15,7 +15,9 @@ import net.minecraft.core.RegistryAccess
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtAccounter
 import net.minecraft.nbt.NbtOps
+import net.minecraft.nbt.Tag
 import net.minecraft.network.FriendlyByteBuf
+import net.minecraft.resources.ResourceLocation
 import java.util.UUID
 
 /** CLIENT_CODEC preserves synchronized species features and creates a client-side Pokémon on decode. */
@@ -74,5 +76,22 @@ internal fun Snapshot.readTag(): CompoundTag {
     }
 }
 
-internal fun Snapshot.restore(registries: RegistryAccess): Pokemon =
-    Pokemon.CLIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), readTag()).orThrow
+internal val ALPHA_MARK = ResourceLocation.fromNamespaceAndPath("cobblemon", "mark_alpha")
+
+internal fun Snapshot.restore(registries: RegistryAccess): Pokemon {
+    val tag = readTag()
+    val pokemon = Pokemon.CLIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag).orThrow
+    if (pokemon.isAlpha) {
+        // ClientPokemonP3 applies isAlpha last. Its setter grants and selects the Alpha Mark
+        // even if the owner removed it, deselected it or selected another mark.
+        val marks = tag.getList(DataKeys.POKEMON_MARKS, Tag.TAG_STRING.toInt())
+        if (marks.none { it.asString == ALPHA_MARK.toString() }) {
+            pokemon.marks.removeIf { it.identifier == ALPHA_MARK }
+        }
+        val selected = tag.getString(DataKeys.POKEMON_ACTIVE_MARK)
+        if (pokemon.activeMark?.identifier.toString() != selected) {
+            pokemon.activeMark = pokemon.marks.firstOrNull { it.identifier.toString() == selected }
+        }
+    }
+    return pokemon
+}

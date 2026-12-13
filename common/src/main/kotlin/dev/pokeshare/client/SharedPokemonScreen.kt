@@ -10,12 +10,14 @@
 
 package dev.pokeshare.client
 
+import com.cobblemon.mod.common.client.gui.common.MarkIcon
 import com.cobblemon.mod.common.client.gui.summary.SummaryButton
 import com.cobblemon.mod.common.client.gui.summary.widgets.MarkingsWidget
 import com.cobblemon.mod.common.client.gui.summary.widgets.screens.SummaryTab
 import com.cobblemon.mod.common.client.gui.summary.widgets.screens.info.InfoWidget
 import com.cobblemon.mod.common.client.gui.summary.widgets.screens.stats.StatWidget
 import com.cobblemon.mod.common.pokemon.Pokemon
+import dev.pokeshare.ALPHA_MARK
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.Tooltip
@@ -28,6 +30,8 @@ internal class SharedPokemonScreen(private val pokemon: Pokemon) :
     private enum class Tab(val key: String) { INFO("info"), MOVES("moves"), STATS("stats") }
 
     private val portrait = Portrait(pokemon)
+    // MarkingsWidget only shows geometric markings. Never attach the editable MarksWidget.
+    private val alphaMark = pokemon.marks.firstOrNull { it.identifier == ALPHA_MARK }
     private val moves = MovePanel(pokemon.moveSet.getMoves())
     private var tab = Tab.INFO
     private var statTab = 0
@@ -91,6 +95,7 @@ internal class SharedPokemonScreen(private val pokemon: Pokemon) :
         super.render(gui, mx, my, delta)
         if (!fits) return
         gui.sprite("common/back_button_icon", left + 192, top + 167, 11, 6, 0, 0, 21, 11, 21, 11)
+        alphaMark?.let { MarkIcon(left + 31, top + 144, it).render(gui, mx, my) }
         if (!portrait.item.isEmpty && mx in left + 3 until left + 19 && my in top + 104 until top + 120) {
             gui.renderTooltip(font, portrait.item.hoverName, mx, my)
         }

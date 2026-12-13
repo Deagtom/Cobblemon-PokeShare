@@ -130,19 +130,31 @@ class PokeShareServer(
 }
 
 private fun Pokemon.message(owner: String, id: UUID, interactive: Boolean): Component {
-    val color = Style.EMPTY.withColor(if (shiny) ChatFormatting.GOLD else ChatFormatting.AQUA)
-    val style = if (interactive) {
+    val label = shareLabel(species.translatedName, level, shiny, isAlpha, id, if (interactive) null else fallback())
+    return Component.literal("$owner: ").append(label)
+}
+
+internal fun shareLabel(
+    species: Component, level: Int, shiny: Boolean, alpha: Boolean, id: UUID, tooltip: Component?
+): Component {
+    val color = Style.EMPTY.withColor(when {
+        shiny -> ChatFormatting.GOLD
+        alpha -> ChatFormatting.RED
+        else -> ChatFormatting.AQUA
+    })
+    val style = if (tooltip == null) {
         color.withUnderlined(true).withInsertion("$INSERTION_PREFIX$id")
             .withClickEvent(ClickEvent(ClickEvent.Action.RUN_COMMAND, "/pokeshare open $id"))
     } else {
-        color.withHoverEvent(HoverEvent(HoverEvent.Action.SHOW_TEXT, fallback()))
+        color.withHoverEvent(HoverEvent(HoverEvent.Action.SHOW_TEXT, tooltip))
     }
-    // Only the server-generated command and species translation are allowed in the link.
-    val label = Component.literal("[").append(species.translatedName)
+    // Both spans inherit the same server-generated action or fallback tooltip.
+    val label = Component.empty().setStyle(style)
+    if (alpha && shiny) label.append(Component.literal("α ").withStyle(ChatFormatting.RED))
+    return label.append("[").append(species)
         .append(if (shiny) " ★ " else " ")
         .append(Component.translatableWithFallback("pokeshare.level", "Lv. %s", level))
-        .append("]").setStyle(style)
-    return Component.literal("$owner: ").append(label)
+        .append("]")
 }
 
 private fun Pokemon.fallback(): Component {

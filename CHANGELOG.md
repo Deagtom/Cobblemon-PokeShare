@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.4.1-alpha — Unreleased
+## 0.4.2-alpha — Unreleased
+
+### Native Alpha Pokémon support
+
+- Alpha Pokémon have red chat links. Shiny Alphas have a red α prefix and a gold link with ★. Both parts open the same snapshot.
+- The hover preview shows Cobblemon’s Alpha size icon alongside the existing Shiny indicator. The Info tab continues to use Cobblemon’s native size display.
+- The read-only view shows the Alpha Mark when present and preserves the original mark selection. A large Pokémon or a Pokémon with only the mark keeps its usual link color.
+- The server uses Cobblemon’s Alpha flag. The snapshot format and `snapshot_v2` channel are unchanged.
+
+## 0.4.1-alpha — Submitted for Modrinth review
 
 First planned public release of **Cobblemon: PokeShare** for Minecraft 1.21.1 and Cobblemon 1.8.4+1.21.1.
 
