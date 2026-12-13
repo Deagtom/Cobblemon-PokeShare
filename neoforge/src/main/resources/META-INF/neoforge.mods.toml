@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pokeshare"
+version="${version}"
+displayName="Cobblemon: PokeShare"
+authors="Deagtom"
+description="Share read-only Pokémon snapshots in chat."
+
+[[mixins]]
+config="pokeshare.mixins.json"
+
+[[dependencies.pokeshare]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+
+[[dependencies.pokeshare]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.195,21.2)"
+side="BOTH"
+
+[[dependencies.pokeshare]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8.4+1.21.1]"
+ordering="AFTER"
+side="BOTH"

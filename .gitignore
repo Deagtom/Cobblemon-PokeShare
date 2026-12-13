@@ -2,13 +2,15 @@
 ### Gradle ###
 .gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
+*.class
 !**/src/main/**/build/
 !**/src/test/**/build/
 .kotlin/
 
 ### IntelliJ IDEA ###
 .idea/
+.run/
+*.run.xml
 *.iws
 *.iml
 *.ipr
@@ -19,6 +21,7 @@ out/
 ### Eclipse ###
 .apt_generated
 .classpath
+*.launch
 .factorypath
 .project
 .settings/
@@ -38,16 +41,32 @@ bin/
 ### VS Code ###
 .vscode/
 
-### Fabric / Minecraft ###
+### Fabric / NeoForge / Minecraft ###
 run/
 runs/
+runClient/
+runServer/
 logs/
+*.log
+*.log.gz
 crash-reports/
+screenshots/
+saves/
+world/
 .fabric/
 remappedSrc/
 
 ### Local dependencies ###
-libs/*.jar
+*.jar
+!/gradle/wrapper/gradle-wrapper.jar
+
+### Local runs, test output and scratch files ###
+test-results/
+test-output/
+gameteststructures/
+tmp/
+scratch/
+*.tmp
 
 ### Local configuration ###
 .env
