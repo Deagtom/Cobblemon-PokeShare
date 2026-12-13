@@ -45,7 +45,7 @@ object PokeShareClient {
         if (!packet.open) return
         try {
             val pokemon = packet.snapshot.restore(player.registryAccess())
-            client.setScreen(SharedPokemonScreen(pokemon, packet.snapshot.owner))
+            client.setScreen(SharedPokemonScreen(pokemon))
         } catch (ex: RuntimeException) {
             log.warn("Cannot open snapshot {}", packet.id, ex)
             player.displayClientMessage(Component.translatable("pokeshare.error.internal"), false)

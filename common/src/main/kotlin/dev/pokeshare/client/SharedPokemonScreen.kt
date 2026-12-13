@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 
 /** Standalone inspector. Never install a party, storage, move editor or Summary controller. */
-internal class SharedPokemonScreen(private val pokemon: Pokemon, private val owner: String) :
+internal class SharedPokemonScreen(private val pokemon: Pokemon) :
     Screen(Component.translatable("pokeshare.screen.title")) {
     private enum class Tab(val key: String) { INFO("info"), MOVES("moves"), STATS("stats") }
 
@@ -75,8 +75,6 @@ internal class SharedPokemonScreen(private val pokemon: Pokemon, private val own
         }
         portrait.draw(gui, font, left, top, detailed = true)
         if (tab == Tab.MOVES) moves.draw(gui, font, mx, my)
-        val label = Component.translatable("pokeshare.screen.readonly").string
-        gui.text(font, "$label · $owner", left + 3, top + 167, 177, 0.8f)
     }
 
     override fun render(gui: GuiGraphics, mx: Int, my: Int, delta: Float) {
